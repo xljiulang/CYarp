@@ -213,5 +213,14 @@ namespace CYarp.Client.AspNetCore.Connections
         {
             this.inner.Close();
         }
+
+        /// <summary>
+        /// Returns the identifier of the wrapped tunnel stream, so that
+        /// CYarpConnectionContext can use it as the ConnectionId
+        /// </summary>
+        public override string ToString()
+        {
+            return inner.ToString() ?? string.Empty;
+        }
     }
 }
