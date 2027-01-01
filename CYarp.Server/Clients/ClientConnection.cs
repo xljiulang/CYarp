@@ -100,7 +100,11 @@ namespace CYarp.Server.Clients
                 return cancellationToken.IsCancellationRequested
                     ? ClientCloseReason.ServerAborted
                     : ClientCloseReason.PingPongTimeout;
-            } 
+            }
+            catch (TimeoutException)
+            {
+                return ClientCloseReason.PingPongTimeout;
+            }
             catch (ConnectionResetException)
             {
                 return ClientCloseReason.RemoteAborted;
